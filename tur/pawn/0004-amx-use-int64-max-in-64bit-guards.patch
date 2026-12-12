@@ -1,0 +1,20 @@
+--- a/amx/amx.c
++++ b/amx/amx.c
+@@ -454,7 +454,7 @@
+   }
+ #endif
+ 
+-#if (BYTE_ORDER==BIG_ENDIAN || PAWN_CELL_SIZE==64) && (defined _I64_MAX || defined __x86_64__ || defined HAVE_I64)
++#if (BYTE_ORDER==BIG_ENDIAN || PAWN_CELL_SIZE==64) && (defined _I64_MAX || defined INT64_MAX || defined __x86_64__ || defined HAVE_I64)
+   void amx_Swap64(uint64_t *v)
+   {
+     unsigned char *s = (unsigned char *)v;
+@@ -501,7 +501,7 @@
+   return v;
+ }
+ 
+-#if defined _I64_MAX || defined __x86_64__ || defined HAVE_I64
++#if defined _I64_MAX || defined INT64_MAX || defined __x86_64__ || defined HAVE_I64
+ uint64_t * AMXAPI amx_Align64(uint64_t *v)
+ {
+   assert(sizeof(*v)==8);

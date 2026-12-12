@@ -1,0 +1,49 @@
+--- a/compiler/sc3.c
++++ b/compiler/sc3.c
+@@ -34,7 +34,7 @@
+ static void plnge2(void (*oper)(void),void (*arrayoper)(cell),
+                    int (*hier)(value *lval),
+                    value *lval1,value *lval2);
+-static cell calc(cell left,const void (*oper)(),cell right,char *boolresult);
++static cell calc(cell left,void (*oper)(),cell right,char *boolresult);
+ static int hier14(value *lval);
+ static int hier13(value *lval);
+ static int hier12(value *lval);
+@@ -53,8 +53,8 @@
+ static void clear_value(value *lval);
+ static void callfunction(symbol *sym,value *lval_result,int matchparanthesis);
+ static int skiptotoken(int token);
+-static int dbltest(const void (*oper)(),const value *lval1,const value *lval2);
+-static int commutative(const void (*oper)());
++static int dbltest(void (*oper)(),const value *lval1,const value *lval2);
++static int commutative(void (*oper)());
+ static int constant(value *lval);
+ 
+ static char lastsymbol[sNAMEMAX+1]; /* name of last function/variable */
+@@ -822,7 +822,7 @@
+   return return_remainder ? r : q;
+ }
+ 
+-static cell calc(cell left,const void (*oper)(),cell right,char *boolresult)
++static cell calc(cell left,void (*oper)(),cell right,char *boolresult)
+ {
+   if (oper==ob_or)
+     return (left | right);
+@@ -2752,7 +2752,7 @@
+  *  byte offsets. In all other cases, the function returns 1. The result of this
+  *  function can therefore be used to multiple the array index.
+  */
+-static int dbltest(const void (*oper)(),const value *lval1,const value *lval2)
++static int dbltest(void (*oper)(),const value *lval1,const value *lval2)
+ {
+   if ((oper!=ob_add) && (oper!=ob_sub))
+     return 1;
+@@ -2779,7 +2779,7 @@
+  *  precautionary "push" of the primary register is scrapped and the constant
+  *  is read into the secondary register immediately.
+  */
+-static int commutative(const void (*oper)())
++static int commutative(void (*oper)())
+ {
+   return oper==ob_add || oper==os_mult
+          || oper==ob_eq || oper==ob_ne
