@@ -1,0 +1,12 @@
+--- a/linux/sclinux.h
++++ b/linux/sclinux.h
+@@ -34,6 +34,9 @@
+  */
+ #if !defined __BYTE_ORDER
+ # include <stdlib.h>
++# if defined __ANDROID__
++#  include <endian.h>
++# endif
+ #endif
+ 
+ #if defined __OpenBSD__ || defined __FreeBSD__ || defined __APPLE__
